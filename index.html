@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi novia?</title>
+<style>
+    body {
+        background: linear-gradient(120deg, #ffe0f2, #ffd6ea, #ffeaf5);
+        font-family: 'Arial Rounded MT', sans-serif;
+        text-align: center;
+        overflow-x: hidden;
+        animation: bgmove 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes bgmove {
+        0% { background-position: 0 0; }
+        100% { background-position: 100% 100%; }
+    }
+
+    /* Partículas flotando en el fondo */
+    .particle {
+        position: fixed;
+        top: 100vh;
+        font-size: 22px;
+        opacity: 0.8;
+        animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+        to {
+            transform: translateY(-120vh);
+            opacity: 0;
+        }
+    }
+
+    /* Contenedor */
+    .container {
+        margin-top: 40px;
+        animation: fadeIn 1.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HALO detrás del osito */
+    .halo {
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgba(255,150,205,0.5) 0%, transparent 70%);
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        filter: blur(20px);
+        animation: haloPulse 3s infinite ease-in-out;
+    }
+
+    @keyframes haloPulse {
+        0% { transform: translateX(-50%) scale(1); }
+        50% { transform: translateX(-50%) scale(1.15); }
+        100% { transform: translateX(-50%) scale(1); }
+    }
+
+    /* Osito */
+    .bear {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 25px;
+        filter: drop-shadow(0px 4px 12px rgba(0,0,0,0.25));
+        animation: float 3s infinite ease-in-out;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0); }
+    }
+
+    .head {
+        width: 160px;
+        height: 160px;
+        background-color: #d69a5c;
+        border-radius: 50%;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+    }
+
+    .ear {
+        width: 70px;
+        height: 70px;
+        background-color: #d69a5c;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .ear::after {
+        content: "";
+        width: 42px;
+        height: 42px;
+        background-color: #f7d7b3;
+        border-radius: 50%;
+        position: absolute;
+        top: 14px;
+        left: 14px;
+    }
+
+    .ear.left { top: 0; left: 0; }
+    .ear.right { top: 0; right: 0; }
+
+    .eye {
+        width: 22px;
+        height: 22px;
+        background: #2c1b18;
+        border-radius: 50%;
+        position: absolute;
+        top: 78px;
+        animation: blink 5s infinite;
+        box-shadow: 0 0 6px rgba(0,0,0,0.3);
+    }
+
+    @keyframes blink {
+        0%, 97% { transform: scaleY(1); }
+        98%, 100% { transform: scaleY(0.15); }
+    }
+
+    .eye.left { left: 55px; }
+    .eye.right { right: 55px; }
+
+    .nose {
+        position: absolute;
+        top: 108px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 26px;
+        height: 20px;
+        background: #603c2c;
+        border-radius: 50%;
+    }
+
+    h1 {
+        font-size: 33px;
+        color: #d14b72;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.12);
+        margin-bottom: 25px;
+        animation: fadeIn 1.8s ease;
+    }
+
+    /* Botón del corazón */
+    .heart-button {
+        font-size: 70px;
+        cursor: pointer;
+        border: none;
+        background: none;
+        animation: heartbeat 1.4s infinite, glow .6s infinite alternate;
+        filter: drop-shadow(0px 5px 18px rgba(255,80,150,0.5));
+        transition: transform .2s;
+    }
+
+    .heart-button:hover { transform: scale(1.25); }
+
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        30% { transform: scale(1.2); }
+        50% { transform: scale(1); }
+        70% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes glow {
+        0% { filter: drop-shadow(0 0 12px #ff8acb); }
+        100% { filter: drop-shadow(0 0 20px #ff6fb3); }
+    }
+
+    .hidden { display: none; }
+
+    .question {
+        font-size: 35px;
+        color: #d14b72;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        margin-bottom: 30px;
+    }
+
+    .btn {
+        padding: 14px 28px;
+        font-size: 20px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        margin: 12px;
+        background-color: #ff8cbf;
+        color: white;
+        transition: 0.3s;
+        box-shadow: 0 5px 16px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+        background-color: #ff6fae;
+        transform: scale(1.07);
+    }
+
+    /* corazones cayendo */
+    .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 28px;
+        color: #ff5f9e;
+        animation: fall linear forwards;
+        opacity: 0.85;
+        filter: drop-shadow(0px 3px 6px rgba(0,0,0,0.2));
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(120vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* mensaje final */
+    #finalMessage {
+        font-size: 40px;
+        color: #d14b72;
+        margin-top: 40px;
+        font-weight: bold;
+        animation: popIn 1.5s ease;
+        text-shadow: 0 2px 15px rgba(255,100,160,0.6);
+    }
+
+    @keyframes popIn {
+        0% { opacity: 0; transform: scale(0.4); }
+        60% { opacity: 1; transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- pantalla 1 -->
+<div id="screen1" class="container">
+
+    <div class="halo"></div>
+
+    <div class="bear">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="head"></div>
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="nose"></div>
+    </div>
+
+    <h1>Quiero hacerte una pregunta…</h1>
+
+    <button class="heart-button" onclick="showScreen2()">❤️</button>
+</div>
+
+<!-- pantalla 2 -->
+<div id="screen2" class="container hidden">
+    <h2 class="question">¿Quieres ser mi novia? 💖</h2>
+
+    <button class="btn" onclick="sayYes()">Sí 💘</button>
+    <button class="btn" id="noBtn" onmouseover="moveNo()">No 🙁</button>
+
+    <div id="finalMessage" class="hidden"></div>
+</div>
+
+<script>
+/* cambia pantalla */
+function showScreen2() {
+    document.getElementById("screen1").classList.add("hidden");
+    document.getElementById("screen2").classList.remove("hidden");
+
+    // partículas flotando
+    setInterval(() => {
+        const p = document.createElement("div");
+        p.classList.add("particle");
+        p.innerHTML = "✨";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.fontSize = (18 + Math.random() * 10) + "px";
+        p.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 5000);
+    }, 700);
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 80 + "%";
+    btn.style.top = Math.random() * 80 + "%";
+}
+
+/* cuando dice que sí */
+function sayYes() {
+    for (let i = 0; i < 50; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+
+    const msg = document.getElementById("finalMessage");
+    msg.textContent = "Sabía que dirías que sí mi amor 💗✨🥺";
+    msg.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
